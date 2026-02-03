@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirti ❤️ Rushikesh</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:Arial,sans-serif;
+box-sizing:border-box;
+}
+
+/* Card */
+.container{
+background:white;
+padding:35px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+width:90%;
+max-width:420px;
+z-index:5;
+}
+
+h1,h2{color:#ff4d6d;}
+
+.buttons{
+margin-top:30px;
+position:relative;
+height:90px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+touch-action:manipulation;
+}
+
+/* YES */
+#yesBtn{
+background:#ff4d6d;
+color:white;
+box-shadow:0 0 15px #ff4d6d;
+animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+}
+
+/* NO */
+#noBtn{
+background:#999;
+color:white;
+position:absolute;
+transition:0.15s;
+}
+
+/* Result */
+#result{display:none;}
+
+img{
+width:200px;
+border-radius:15px;
+margin-top:15px;
+}
+
+#message{
+font-size:16px;
+margin-top:15px;
+min-height:60px;
+}
+
+/* Hearts */
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+pointer-events:none;
+}
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-100vh);opacity:0}
+}
+
+/* Confetti */
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+animation:fall 3s linear forwards;
+pointer-events:none;
+}
+@keyframes fall{
+0%{transform:translateY(0) rotate(0deg)}
+100%{transform:translateY(100vh) rotate(720deg)}
+}
+
+/* Sparkles */
+.star{
+position:absolute;
+font-size:14px;
+animation:twinkle 2s infinite;
+pointer-events:none;
+}
+@keyframes twinkle{
+0%{opacity:0}
+50%{opacity:1}
+100%{opacity:0}
+}
+
+/* Fireworks */
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+z-index:1;
+}
+
+/* Top Text */
+#finale{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+font-size:40px;
+font-weight:bold;
+color:white;
+letter-spacing:4px;
+display:none;
+z-index:10;
+text-shadow:0 0 20px hotpink;
+animation:
+floatText 3s ease-in-out infinite,
+glowText 2s alternate infinite,
+zoomText 2s ease-in-out infinite;
+}
+@keyframes floatText{
+0%,100%{transform:translateX(-50%) translateY(0);}
+50%{transform:translateX(-50%) translateY(-10px);}
+}
+@keyframes glowText{
+from{text-shadow:0 0 10px hotpink;}
+to{text-shadow:0 0 30px deeppink;}
+}
+@keyframes zoomText{
+0%,100%{font-size:40px;}
+50%{font-size:44px;}
+}
+
+/* Mobile */
+@media(max-width:600px){
+.container{padding:22px;}
+h1{font-size:22px;}
+h2{font-size:20px;}
+button{font-size:16px;}
+img{width:170px;}
+#message{font-size:14px;}
+#finale{font-size:26px;}
+}
+@media(max-width:400px){
+h1{font-size:20px;}
+button{font-size:15px;}
+img{width:150px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div id="finale">I LOVE YOU KIRTI ❤️</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<!-- Kiss -->
+<audio id="kissSound">
+<source src="https://www.fesliyanstudios.com/play-mp3/387">
+</audio>
+
+<div class="container">
+
+<div id="question">
+<h1>Kirti ❤️ Will You Be My Valentine?</h1>
+<p>- From Rushikesh</p>
+
+<div class="buttons">
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+</div>
+</div>
+
+<div id="result">
+<h2>Best Decision Ever 😍</h2>
+<img id="gifShow"
+src="https://media.giphy.com/media/l4KifJ8v4CndAfs6Q/giphy.gif">
+<p id="message"></p>
+</div>
+
+</div>
+
+<script>
+
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const question=document.getElementById("question");
+const result=document.getElementById("result");
+const music=document.getElementById("bgMusic");
+const kiss=document.getElementById("kissSound");
+const msg=document.getElementById("message");
+
+/* Play Music */
+window.addEventListener("click",()=>{
+music.play();
+},{once:true});
+
+/* NO Move Inside Box */
+function moveBtn(){
+const parent=document.querySelector(".buttons");
+const maxX=parent.clientWidth-noBtn.offsetWidth;
+const maxY=parent.clientHeight-noBtn.offsetHeight;
+const x=Math.random()*maxX;
+const y=Math.random()*maxY;
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+noBtn.addEventListener("mouseover",moveBtn);
+noBtn.addEventListener("click",moveBtn);
+
+/* Hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+
+/* Sparkles */
+setInterval(()=>{
+let s=document.createElement("div");
+s.className="star";
+s.innerHTML="✨";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),2000);
+},400);
+
+/* Confetti */
+function confetti(){
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+}
+
+/* GIFS */
+const gifs=[
+"https://media.giphy.com/media/l4KifJ8v4CndAfs6Q/giphy.gif",
+"https://media.giphy.com/media/ANjMpBvC9LeRUopsoU/giphy.gif",
+"https://media.giphy.com/media/ij0ZnyDGT7kscQRgGT/giphy.gif",
+"https://media.giphy.com/media/qfQgXxBz1nvWEbOxyb/giphy.gif"
+];
+let gi=0;
+setInterval(()=>{
+document.getElementById("gifShow").src=gifs[gi];
+gi=(gi+1)%gifs.length;
+},2500);
+
+/* Typewriter */
+const text="You are my today, my tomorrow, and my forever. I don’t need a perfect life, because I already have a perfect wife. Happy Valentine’s Day my love ❤️🌹";
+let ti=0;
+function typeWriter(){
+if(ti<text.length){
+msg.innerHTML+=text.charAt(ti);
+ti++;
+setTimeout(typeWriter,50);
+}
+}
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+function firework(){
+for(let i=0;i<120;i++){
+ctx.fillStyle=`hsl(${Math.random()*360},100%,50%)`;
+ctx.fillRect(Math.random()*canvas.width,Math.random()*canvas.height,3,3);
+}
+}
+
+/* YES CLICK */
+yesBtn.onclick=()=>{
+question.style.display="none";
+result.style.display="block";
+document.getElementById("finale").style.display="block";
+confetti();
+firework();
+typeWriter();
+kiss.play();
+};
+
+</script>
+
+</body>
+</html>
